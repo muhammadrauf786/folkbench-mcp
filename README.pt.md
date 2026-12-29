@@ -2,9 +2,9 @@
 
 <img src="https://cdn.jsdelivr.net/gh/realMatthewhsu/folkbench-mcp@3092fb97d56d7997acd6dbea0e9ad03e98deade9/docs/cover.svg" width="100%" alt="Folkbench MCP · Relatórios diários, comparação de revendas e habilidades de agente">
 
-[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/pt/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=pt-badge) [![MCP](https://img.shields.io/badge/MCP-stdio-191921?style=flat-square)](#quickstart) [![Tools](https://img.shields.io/badge/MCP%20Tools-8%20Read--Only-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
+[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/pt/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=pt-badge) [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-191921?style=flat-square)](#remote) [![Tools](https://img.shields.io/badge/MCP%20Tools-4%20public%20%7C%2010%20with%20key-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
 
-**[Patrocinadores](#sponsors) · [Como funciona](#mcp) · [Exemplo real](#comparison) · [Início rápido](#quickstart) · [8 Ferramentas MCP](#tools) · [Agent Skills](#skills)**
+**[Patrocinadores](#sponsors) · [Teste sem fazer login](#remote) · [Como funciona](#mcp) · [Exemplo real](#comparison) · [Início rápido](#quickstart) · [10 Ferramentas MCP](#tools) · [Agent Skills](#skills)**
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-Hant.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Português** · [Français](README.fr.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
@@ -14,7 +14,7 @@
 
 **Dê ao seu agente de programação medições ao vivo, preços e verificações de integridade de revendas de API.**
 
-O Folkbench MCP é um **servidor Model Context Protocol (MCP)** local, leve e sem dependências externas (**8 ferramentas somente leitura**) acompanhado de **3 Agent Skills prontas para uso**, conectando **Claude Code, Codex, Cursor e VS Code** diretamente às medições diárias do [Folkbench](https://folkbench.com/pt/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=pt-home). Faça uma pergunta no chat e o agente compara de 2 a 5 provedores na mesma janela, estima custos reais de tokens, consulta sondas diretas e cita a versão exata do instantâneo e a URL da fonte.
+**[Teste sem fazer login](#remote)** · `https://folkbench.com/mcp` · [Cliente local com chave pessoal](#quickstart)
 
 <a id="sponsors"></a>
 
@@ -46,20 +46,41 @@ Estes provedores ajudam a financiar as medições diárias e a operação do Fol
 
 Interesse em patrocinar? Visite [Cadastre seu serviço](https://folkbench.com/pt/vendor-join?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=pt-sponsors) para conhecer o plano avançado e os espaços de patrocínio no README (publicados após revisão).
 
+<a id="remote"></a>
+
+## Teste sem fazer login
+
+Adicione um servidor MCP remoto ao seu cliente, selecione **Streamable HTTP** e cole a URL abaixo. Você não precisa instalar o Node.js nem usar uma chave.
+
+```text
+https://folkbench.com/mcp
+```
+
+> Consulte no Folkbench a disponibilidade medida e os preços do GPT-6.3 Astra. Inclua os links das fontes.
+
+- `get_model_overview` · `{"query":"GPT-6.3 Astra"}` · Obtenha os grupos medidos no ranking atual de disponibilidade, as amostras, os respectivos preços e as fontes em uma consulta. Informe a versão. Nomes ambíguos retornam apenas os modelos possíveis.
+- `get_station` · Busque um provedor pelo nome ou identificador.
+- `get_daily_digest` · Veja a cobertura e os modelos em destaque no arquivo público mais recente.
+- `search_content` · `{"kind":"brief","locale":"pt"}` · Veja as últimas notícias rápidas. Em `kind`, use `blog` para artigos ou `research` para pesquisas.
+
+As quatro ferramentas compartilham o limite de uma consulta a cada 60 minutos por endereço IPv4 ou rede IPv6 `/64`, com até três resultados. A conexão e a descoberta de ferramentas não consomem a cota. Consultas aceitas contam mesmo se falharem. Ao atingir o limite, aguarde o tempo indicado em `Retry-After`.
+
+[Cliente local com chave pessoal →](#quickstart)
+
 <a id="mcp"></a>
 
-## Por que usar o Folkbench MCP?
+## Cliente local com chave pessoal
 
-LLMs têm conhecimento estático de treinamento, enquanto as revendas de API de terceiros para Claude, GPT e Gemini mudam todos os dias — o mesmo modelo varia bastante em latência, estabilidade em tarefas longas e preço conforme o provedor e o grupo tarifário. Sozinho, um agente só consegue chutar qual rota se manteve estável nesta semana ou quanto custarão 100 execuções.
+O Folkbench MCP é um **servidor Model Context Protocol (MCP)** local, leve e sem dependências externas (**10 ferramentas somente leitura**) acompanhado de **3 Agent Skills prontas para uso**, conectando **Claude Code, Codex, Cursor e VS Code** diretamente às medições diárias do [Folkbench](https://folkbench.com/pt/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=pt-home). Faça uma pergunta no chat e o agente compara de 2 a 5 provedores na mesma janela, estima custos reais de tokens, consulta sondas diretas e cita a versão exata do instantâneo e a URL da fonte.
 
-**O Folkbench MCP preenche essa lacuna em tempo real.** Ele empacota os dados diários de disponibilidade, estabilidade, latência, preços, sondas diretas e pesquisas do Folkbench em **8 ferramentas MCP estruturadas e somente leitura** que seu agente pode chamar diretamente.
+Para acessar o histórico, comparar, filtrar e consultar testes detalhados, use o cliente stdio local. Confirme seu e-mail e crie uma chave gratuita com 500 chamadas por dia por conta.
 
 ```mermaid
 flowchart LR
     A["Agente de Programação<br/>Claude Code / Codex / Cursor / VS Code"]
     B["folkbench-mcp (local)<br/>stdio · JSON-RPC · 0 dependências"]
     C["API Folkbench MCP<br/>folkbench.com/api/mcp"]
-    D["8 Ferramentas Somente Leitura<br/>Resumo · Rankings · Comparação · Preços · Sondas · Pesquisa"]
+    D["10 Ferramentas Somente Leitura<br/>Resumo · Rankings · Comparação · Preços · Sondas · Pesquisa"]
 
     A -- "stdio local (só nome da ferramenta e argumentos)" --> B
     B -- "HTTPS + FOLKBENCH_MCP_KEY" --> C
@@ -174,20 +195,22 @@ Reinicie seu cliente, abra um chat novo e teste:
 
 <a id="tools"></a>
 
-## 8 ferramentas MCP integradas somente leitura
+## 10 ferramentas MCP integradas somente leitura
 
-Após conectado, seu cliente descobre automaticamente todas as 8 ferramentas e as aciona sob demanda:
+Após conectado, seu cliente descobre automaticamente todas as 10 ferramentas e as aciona sob demanda:
 
 | Categoria | Ferramenta | O que entrega ao agente |
 | :--- | :--- | :--- |
 | **Resumo diário e arquivos** | `get_daily_digest` | Relatório mais recente ou datado: cobertura de modelos, novas revendas e artigos recentes (com `model_id`, até 5 revendas medidas). |
 | | `list_snapshots` | Datas e versões publicadas nos últimos 30 dias do calendário de Pequim. |
+| **Modelos e provedores** | `search_models` | Localiza os IDs exatos por nome ou alias e separa as versões. |
+| | `find_relays` | Filtra grupos medidos por disponibilidade, tempo até o primeiro token, segurança ou orçamento. Calcula o custo estimado com os volumes de tokens de entrada e saída. |
 | **Rankings e comparação** | `get_model_rankings` | Grupos medidos de um modelo com amostras, disponibilidade, estabilidade, latência e custo estimado da sessão. |
 | | `compare_relays` | Comparação lado a lado de 2 a 5 provedores para um modelo exato, mantendo as posições originais. |
 | **Provedores e preços** | `get_station` | Busca por nome ou slug: modelos listados, grupos, segurança de dados e condições de reembolso. |
 | | `get_prices` | Preços oficiais de referência junto às cotações de grupo, com unidade, moeda e data. |
 | **Sondas e pesquisa** | `get_integrity` | Sondas diretas datadas para a mesma estação, modelo, protocolo e grupo. |
-| | `search_content` | Busca por palavra-chave e idioma em artigos do blog e pesquisas do Folkbench, com resumos e links das fontes. |
+| | `search_content` | Escolha um `kind` para ver até três resultados por página com título, resumo, data e link original. Use `locale` para o idioma e `query` para a palavra-chave. Sem `kind`, a busca inclui o blog e as pesquisas. |
 
 <a id="skills"></a>
 
@@ -207,7 +230,7 @@ Ou copie qualquer pasta de skill (incluindo `SKILL.md`) para o diretório do seu
 | :--- | :--- | :--- |
 | [**folkbench-daily**](skills/folkbench-daily/SKILL.md) | Comparar os dois últimos relatórios diários e detectar variações de disponibilidade | “Compare cobertura e disponibilidade das duas últimas datas publicadas.” |
 | [**folkbench-compare**](skills/folkbench-compare/SKILL.md) | Avaliar custo e estabilidade para seu volume diário de tokens | “Compare esses dois grupos para 1 milhão de tokens de entrada e 200 mil de saída por dia.” |
-| [**folkbench-research**](skills/folkbench-research/SKILL.md) | Encontrar e citar estudos do Folkbench por tema | “Encontre pesquisas do Folkbench sobre intensidade de raciocínio e liste por data com link original.” |
+| [**folkbench-research**](skills/folkbench-research/SKILL.md) | Encontrar e citar artigos, pesquisas ou notícias rápidas | “Resuma em português as três notícias mais recentes do Folkbench com as datas e os links originais.” |
 
 ## Folkbench na web e FAQ
 

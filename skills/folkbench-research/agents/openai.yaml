@@ -1,4 +1,4 @@
 interface:
   display_name: "Folkbench Research"
-  short_description: "Find and cite Folkbench reports and research"
-  default_prompt: "Use $folkbench-research to find recent Folkbench research on model reliability and link the original reports."
+  short_description: "Find Folkbench posts, papers and news briefs"
+  default_prompt: "Use $folkbench-research to summarize the latest Folkbench news briefs in my language, with dates and original links."

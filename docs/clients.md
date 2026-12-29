@@ -4,7 +4,7 @@
 
 **[Claude Code](#claude-code) · [Codex](#codex) · [Cursor](#cursor) · [VS Code](#vs-code) · [English setup](#setup)**
 
-Folkbench MCP 是一个本地运行的 Model Context Protocol 服务器。客户端通过 stdio 连接后，可以用 8 个只读工具查日报、读取价格和检索研究文章。
+免登录可用 Streamable HTTP 连接 `https://folkbench.com/mcp`。使用个人密钥时按下方步骤接入本地 stdio 客户端。两种方式都能查博客、研究和快讯简介，工具清单由主站提供。
 
 1. 下载仓库并解压，准备 Node.js 22.18+ 或 24 LTS。无需安装第三方依赖或构建。
 2. 验证邮箱后在[个人控制台](https://folkbench.com/account?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=zh-cn-clients-keys#keys)创建密钥。把 `FOLKBENCH_MCP_KEY` 设在启动客户端的环境中。配置文件只引用变量，不写入密钥值。
@@ -15,7 +15,7 @@ Folkbench MCP 是一个本地运行的 Model Context Protocol 服务器。客户
 
 ## MCP server setup
 
-Connect your coding assistant to Folkbench over stdio to read daily reports, look up prices and search published research.
+For anonymous access, connect to `https://folkbench.com/mcp` over Streamable HTTP. For a personal key, follow the local stdio setup below. Both connections support blog, research and news summaries.
 
 1. Download the repository and use Node.js 22.18+ or 24 LTS. No build or dependency installation is required.
 2. Verify your email, create a [Folkbench MCP key](https://folkbench.com/en/account?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=en-clients-keys#keys) and set `FOLKBENCH_MCP_KEY` in the environment that launches the client. Keep the value out of configuration files. No model provider key is needed.
@@ -88,6 +88,18 @@ env_vars = ["FOLKBENCH_MCP_KEY"]
 > Call Folkbench's `list_snapshots`, then use the latest published date in `get_daily_digest`. List Claude models with measured providers. Include the model IDs, archive date and source URL.
 
 For a follow-up, choose one exact `model_id` and keep the same `date` in `get_model_rankings` and `get_prices`. See the [worked comparison](../README.en.md#comparison) for a cost calculation.
+
+## 内容简介 · Content summaries
+
+| `search_content` | 参数 · Arguments |
+| --- | --- |
+| 最新博客 · Latest blog posts | `{"kind":"blog","locale":"zh-CN"}` |
+| 最新研究 · Latest research | `{"kind":"research","locale":"en"}` |
+| 最新快讯 · Latest news briefs | `{"kind":"brief","locale":"zh-CN"}` |
+
+指定类型每次最多三条，含标题、简介、日期和原文链接。可用 `query` 搜标题和简介。省略 `kind` 时混排博客和研究。快讯只查所选语言最近 20 条公开记录。匿名查询每个 IP 每小时一次，个人密钥可把返回的 `next_offset` 作为下一页的 `offset`。
+
+Choose a kind for up to three titles, summaries, dates and original links. Add `query` to search titles and summaries. Omit `kind` for blog posts and research together. News searches cover the latest 20 public briefs in the selected language. Anonymous access allows one query per hour per IP. With a key, pass a non-null `next_offset` as `offset` for the next page.
 
 ## MCP 连接排查 · Troubleshooting
 

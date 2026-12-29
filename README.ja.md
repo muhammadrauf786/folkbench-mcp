@@ -2,9 +2,9 @@
 
 <img src="https://cdn.jsdelivr.net/gh/realMatthewhsu/folkbench-mcp@3092fb97d56d7997acd6dbea0e9ad03e98deade9/docs/cover.svg" width="100%" alt="Folkbench MCP · 日報、API 中継サービスの比較、エージェントスキル">
 
-[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/ja/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ja-badge) [![MCP](https://img.shields.io/badge/MCP-stdio-191921?style=flat-square)](#quickstart) [![Tools](https://img.shields.io/badge/MCP%20Tools-8%20Read--Only-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
+[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/ja/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ja-badge) [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-191921?style=flat-square)](#remote) [![Tools](https://img.shields.io/badge/MCP%20Tools-4%20public%20%7C%2010%20with%20key-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
 
-**[スポンサー](#sponsors) · [仕組み](#mcp) · [実例](#comparison) · [60 秒で接続](#quickstart) · [8 つのツール](#tools) · [Agent Skills](#skills)**
+**[スポンサー](#sponsors) · [ログインせずに試す](#remote) · [仕組み](#mcp) · [実例](#comparison) · [60 秒で接続](#quickstart) · [10 つのツール](#tools) · [Agent Skills](#skills)**
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-Hant.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Русский](README.ru.md) · **日本語** · [한국어](README.ko.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
@@ -14,7 +14,7 @@
 
 **コーディングエージェントに、リアルタイムの AI API 中継実測データを直結。**
 
-Folkbench MCP は軽量・外部依存ゼロのローカル **Model Context Protocol (MCP) サーバー**（**8 つの読み取り専用ツール**内蔵）と **3 つの Agent Skills** で、**Claude Code・Codex・Cursor・VS Code** を [Folkbench](https://folkbench.com/ja/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ja-home) の日次実測データに直接つなぎます。チャットでひとこと聞くだけで、エージェントが 2〜5 社の比較・実トークン量での試算・直接プローブ確認を行い、スナップショット版と出典リンク付きで答えます。
+**[ログインせずに試す](#remote)** · `https://folkbench.com/mcp` · [個人キーを使うローカルクライアント](#quickstart)
 
 <a id="sponsors"></a>
 
@@ -46,20 +46,41 @@ Folkbench MCP は軽量・外部依存ゼロのローカル **Model Context Prot
 
 スポンサー掲載をご希望の方は、[サービス登録](https://folkbench.com/ja/vendor-join?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ja-sponsors)から上位プランまたは単独スポンサー枠をご確認ください（審査後に掲載されます）。
 
+<a id="remote"></a>
+
+## ログインせずに試す
+
+クライアントにリモート MCP サーバーを追加し、**Streamable HTTP** を選んで下記の URL を貼り付けます。Node.js のインストールやキーの入力は不要です。
+
+```text
+https://folkbench.com/mcp
+```
+
+> Folkbench で GPT-6.3 Astra の稼働率の実測値と料金を調べて、出典のリンクを付けてください。
+
+- `get_model_overview` · `{"query":"GPT-6.3 Astra"}` · 現在の稼働率ランキングにある実測グループ、サンプル数、同じグループの料金、出典を一度に取得します。バージョンまで指定してください。特定できない場合は候補のみを返します。
+- `get_station` · 名前またはスラッグから事業者の概要を調べます。
+- `get_daily_digest` · 最新の公開アーカイブの対象範囲と主要モデルを確認します。
+- `search_content` · `{"kind":"brief","locale":"ja"}` · 最新の速報を取得します。ブログ記事は `kind` を `blog` に、研究論文は `research` に変更します。
+
+4 つのツールで共通の上限は、IPv4 アドレスまたは IPv6 の `/64` ごとに 60 分に 1 回、結果は最大 3 件です。接続とツール一覧の取得は回数に含まれません。受理された照会は失敗しても 1 回と数えます。上限に達した場合は `Retry-After` の時間だけお待ちください。
+
+[個人キーを使うローカルクライアント →](#quickstart)
+
 <a id="mcp"></a>
 
-## なぜ Folkbench MCP が必要か？
+## 個人キーを使うローカルクライアント
 
-LLM の学習知識は過去で止まっていますが、Claude・GPT・Gemini の API 中継サービスの品質と価格は毎日変化します。同じモデルでも事業者や料金グループが変わるだけで、応答速度や長時間タスクの安定性、総額は大きく異なります。モデル単体では「今日いちばん安定している経路」や「100 回実行のリアルな費用」は推測しかできません。
+Folkbench MCP は軽量・外部依存ゼロのローカル **Model Context Protocol (MCP) サーバー**（**10 つの読み取り専用ツール**内蔵）と **3 つの Agent Skills** で、**Claude Code・Codex・Cursor・VS Code** を [Folkbench](https://folkbench.com/ja/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ja-home) の日次実測データに直接つなぎます。チャットでひとこと聞くだけで、エージェントが 2〜5 社の比較・実トークン量での試算・直接プローブ確認を行い、スナップショット版と出典リンク付きで答えます。
 
-**Folkbench MCP はそのリアルタイムの知識ギャップを埋めます。** 毎日公開される可用率・安定性・レイテンシ・グループ単価・直接プローブ・研究論文を **8 つの読み取り専用 MCP ツール**にまとめ、エージェントが自律的に呼び出せるようにします。
+履歴、比較、絞り込み、プローブの詳細にはローカルの stdio クライアントを使います。メール認証後に無料でキーを作成でき、1 アカウントにつき 1 日 500 回まで利用できます。
 
 ```mermaid
 flowchart LR
     A["AI コーディングエージェント<br/>Claude Code / Codex / Cursor / VS Code"]
     B["folkbench-mcp（ローカル）<br/>stdio · JSON-RPC · 依存ゼロ"]
     C["Folkbench MCP API<br/>folkbench.com/api/mcp"]
-    D["8 つの読み取り専用ツール<br/>日報 · ランキング · 比較 · 単価 · プローブ · 論文"]
+    D["10 つの読み取り専用ツール<br/>日報 · ランキング · 比較 · 単価 · プローブ · 論文"]
 
     A -- "ローカル stdio（ツール名と引数のみ）" --> B
     B -- "HTTPS + FOLKBENCH_MCP_KEY" --> C
@@ -164,20 +185,22 @@ env_vars = ["FOLKBENCH_MCP_KEY"]
 
 <a id="tools"></a>
 
-## 8 つの読み取り専用 MCP ツール
+## 10 つの読み取り専用 MCP ツール
 
-接続すると、クライアントが以下の 8 ツールを自動認識し、質問に応じて組み合わせて呼び出します：
+接続すると、クライアントが以下の 10 ツールを自動認識し、質問に応じて組み合わせて呼び出します：
 
 | カテゴリ | ツール | エージェントに提供する機能 |
 | :--- | :--- | :--- |
 | **日報・スナップショット** | `get_daily_digest` | 最新または指定日の日報（モデル網羅・新規掲載・最新記事）。`model_id` 指定時は最大 5 社の実測値を取得。 |
 | | `list_snapshots` | 直近 30 日間（北京時間）に公開されたアーカイブ日付とバージョンを一覧表示。 |
+| **モデルと事業者の検索** | `search_models` | 名前や別名からバージョン別に正確なモデル ID を取得します。 |
+| | `find_relays` | 稼働率、最初のトークンまでの時間、安全性、予算で実測グループを絞り込みます。入出力トークン数を指定すると費用を試算できます。 |
 | **ランキング・比較** | `get_model_rankings` | モデルごとの実測グループ、件数、可用率、安定性、遅延、推定セッション費用を取得。 |
 | | `compare_relays` | 同一モデルについて 2〜5 社を横並び比較（元の順位を保持）。 |
 | **事業者・料金** | `get_station` | 事業者名やスラッグから対応モデル、グループ、データ安全性、返金条件を確認。 |
 | | `get_prices` | 公式参考価格と各グループの単価を単位・通貨・記録日付きで照合。 |
 | **プローブ・論文** | `get_integrity` | 同一事業者・モデル・グループ・直結方式の直接プローブ一致数と測定時刻を確認。 |
-| | `search_content` | キーワードと言語で Folkbench のブログや研究論文を検索し、要約とリンクを取得。 |
+| | `search_content` | `kind` を指定すると、タイトル・要約・日付・原文リンクを 1 ページに最大 3 件表示します。`locale` で言語、`query` でキーワードを指定できます。`kind` を省略するとブログと研究論文をまとめて検索します。 |
 
 <a id="skills"></a>
 
@@ -197,7 +220,7 @@ npx skills add realMatthewhsu/folkbench-mcp
 | :--- | :--- | :--- |
 | [**folkbench-daily**](skills/folkbench-daily/SKILL.md) | 直近 2 回の日報を比較し可用率の変動を抽出 | 「直近 2 回の日報を比べて、可用率が大きく動いたグループを教えて」 |
 | [**folkbench-compare**](skills/folkbench-compare/SKILL.md) | 日次トークン量に応じた 2 グループの総額・安定性比較 | 「毎日入力 100 万・出力 20 万トークンだと、この 2 グループの費用差は？」 |
-| [**folkbench-research**](skills/folkbench-research/SKILL.md) | テーマ別に Folkbench 研究論文を検索・引用 | 「推論強度に関する Folkbench の研究を日付順で出典付きでまとめて」 |
+| [**folkbench-research**](skills/folkbench-research/SKILL.md) | ブログ記事・研究論文・速報の検索と引用 | 「Folkbench の最新の速報を 3 件、日本語で要約して。日付と原文リンクも付けて」 |
 
 ## Folkbench Web 版・FAQ
 

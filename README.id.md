@@ -2,9 +2,9 @@
 
 <img src="https://cdn.jsdelivr.net/gh/realMatthewhsu/folkbench-mcp@3092fb97d56d7997acd6dbea0e9ad03e98deade9/docs/cover.svg" width="100%" alt="Folkbench MCP · Laporan harian, perbandingan relay, dan keterampilan agen">
 
-[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/id/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=id-badge) [![MCP](https://img.shields.io/badge/MCP-stdio-191921?style=flat-square)](#quickstart) [![Tools](https://img.shields.io/badge/MCP%20Tools-8%20Read--Only-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
+[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/id/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=id-badge) [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-191921?style=flat-square)](#remote) [![Tools](https://img.shields.io/badge/MCP%20Tools-4%20public%20%7C%2010%20with%20key-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
 
-**[Sponsor](#sponsors) · [Cara kerja](#mcp) · [Contoh langsung](#comparison) · [Mulai cepat](#quickstart) · [8 Alat MCP](#tools) · [Agent Skills](#skills)**
+**[Sponsor](#sponsors) · [Coba tanpa masuk](#remote) · [Cara kerja](#mcp) · [Contoh langsung](#comparison) · [Mulai cepat](#quickstart) · [10 Alat MCP](#tools) · [Agent Skills](#skills)**
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-Hant.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md)
 
@@ -14,7 +14,7 @@
 
 **Beri agen pemrograman AI Anda akses langsung ke benchmark, harga, dan pemeriksaan integritas relay API.**
 
-Folkbench MCP adalah **server Model Context Protocol (MCP)** lokal yang ringan tanpa dependensi eksternal (**8 alat hanya-baca**) plus **3 Agent Skills siap pakai** yang menghubungkan **Claude Code, Codex, Cursor, dan VS Code** langsung ke pengukuran harian [Folkbench](https://folkbench.com/id/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=id-home). Ajukan pertanyaan di obrolan, dan agen Anda otomatis membandingkan 2–5 penyedia dalam jendela yang sama, menghitung estimasi biaya token nyata, memeriksa probe langsung, serta menyertakan versi cuplikan dan URL sumber.
+**[Coba tanpa masuk](#remote)** · `https://folkbench.com/mcp` · [Klien lokal dengan kunci pribadi](#quickstart)
 
 <a id="sponsors"></a>
 
@@ -46,20 +46,41 @@ Penyedia berikut turut mendukung pengujian harian dan operasional Folkbench. Des
 
 Tertarik menjadi sponsor? Kunjungi [Daftarkan layanan Anda](https://folkbench.com/id/vendor-join?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=id-sponsors) untuk info paket lanjutan dan slot sponsor README (diterbitkan setelah ditinjau).
 
+<a id="remote"></a>
+
+## Coba tanpa masuk
+
+Tambahkan server MCP jarak jauh di klien Anda, pilih **Streamable HTTP**, lalu tempel URL di bawah. Anda tidak perlu memasang Node.js atau memasukkan kunci.
+
+```text
+https://folkbench.com/mcp
+```
+
+> Gunakan Folkbench untuk memeriksa hasil pengukuran ketersediaan dan harga GPT-6.3 Astra. Sertakan tautan sumber.
+
+- `get_model_overview` · `{"query":"GPT-6.3 Astra"}` · Dapatkan grup yang diukur dalam peringkat ketersediaan saat ini, jumlah sampel, harga grup terkait, dan sumber dalam satu kueri. Cantumkan versi. Nama yang ambigu hanya menampilkan kandidat.
+- `get_station` · Cari profil penyedia berdasarkan nama atau slug.
+- `get_daily_digest` · Lihat cakupan dan model unggulan dari arsip publik terbaru.
+- `search_content` · `{"kind":"brief","locale":"id"}` · Baca kabar singkat terbaru. Ubah `kind` menjadi `blog` untuk artikel atau `research` untuk riset.
+
+Keempat alat berbagi kuota satu kueri per alamat IPv4 atau jaringan IPv6 `/64` setiap 60 menit, dengan maksimal tiga hasil. Koneksi dan penemuan alat tidak memakai kuota. Kueri yang diterima tetap dihitung meski gagal. Jika kuota habis, tunggu sesuai nilai `Retry-After`.
+
+[Klien lokal dengan kunci pribadi →](#quickstart)
+
 <a id="mcp"></a>
 
-## Mengapa Folkbench MCP?
+## Klien lokal dengan kunci pribadi
 
-Pengetahuan pelatihan LLM bersifat statis, sedangkan relay API pihak ketiga untuk Claude, GPT, dan Gemini berubah setiap hari — model yang persis sama dapat berbeda jauh soal latensi, stabilitas tugas panjang, dan biaya tergantung penyedia dan grup tarifnya. Tanpa data langsung, agen hanya bisa menebak rute mana yang stabil minggu ini atau berapa biaya 100 kali jalan.
+Folkbench MCP adalah **server Model Context Protocol (MCP)** lokal yang ringan tanpa dependensi eksternal (**10 alat hanya-baca**) plus **3 Agent Skills siap pakai** yang menghubungkan **Claude Code, Codex, Cursor, dan VS Code** langsung ke pengukuran harian [Folkbench](https://folkbench.com/id/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=id-home). Ajukan pertanyaan di obrolan, dan agen Anda otomatis membandingkan 2–5 penyedia dalam jendela yang sama, menghitung estimasi biaya token nyata, memeriksa probe langsung, serta menyertakan versi cuplikan dan URL sumber.
 
-**Folkbench MCP menutup kesenjangan data tersebut.** Server ini membungkus ketersediaan harian, stabilitas, latensi, harga, probe langsung, dan arsip riset Folkbench menjadi **8 alat MCP terstruktur hanya-baca** yang bisa dipanggil langsung oleh agen pemrograman Anda.
+Untuk riwayat, perbandingan, filter, dan detail pengujian, gunakan klien stdio lokal. Verifikasi email Anda untuk membuat kunci gratis dengan batas 500 panggilan per akun per hari.
 
 ```mermaid
 flowchart LR
     A["Agen Pemrograman AI<br/>Claude Code / Codex / Cursor / VS Code"]
     B["folkbench-mcp (lokal)<br/>stdio · JSON-RPC · 0 dependensi"]
     C["Folkbench MCP API<br/>folkbench.com/api/mcp"]
-    D["8 Alat Hanya-Baca<br/>Ringkasan · Peringkat · Bandingkan · Harga · Probe · Riset"]
+    D["10 Alat Hanya-Baca<br/>Ringkasan · Peringkat · Bandingkan · Harga · Probe · Riset"]
 
     A -- "stdio lokal (hanya nama alat & argumen)" --> B
     B -- "HTTPS + FOLKBENCH_MCP_KEY" --> C
@@ -174,20 +195,22 @@ Mulai ulang klien, buka obrolan baru, lalu coba tanyakan:
 
 <a id="tools"></a>
 
-## 8 alat MCP bawaan hanya-baca
+## 10 alat MCP bawaan hanya-baca
 
-Setelah terhubung, klien Anda otomatis menemukan kedelapan alat berikut dan memanggilnya sesuai kebutuhan:
+Setelah terhubung, klien Anda otomatis menemukan kesepuluh alat berikut dan memanggilnya sesuai kebutuhan:
 
 | Kategori | Alat | Manfaat untuk agen Anda |
 | :--- | :--- | :--- |
 | **Laporan harian & arsip** | `get_daily_digest` | Laporan terbaru atau bertanggal: cakupan model, relay baru, dan artikel terbaru (hingga 5 relay terukur dengan `model_id`). |
 | | `list_snapshots` | Tanggal dan versi arsip yang terbit dalam 30 hari kalender waktu Beijing terakhir. |
+| **Model dan penyedia** | `search_models` | Temukan ID model yang tepat berdasarkan nama atau alias untuk setiap versi. |
+| | `find_relays` | Saring grup terukur berdasarkan ketersediaan, waktu hingga token pertama, keamanan, atau anggaran. Perkirakan biaya dari jumlah token masukan dan keluaran. |
 | **Peringkat & perbandingan** | `get_model_rankings` | Grup terukur suatu model lengkap dengan jumlah sampel, ketersediaan, stabilitas, latensi, dan estimasi biaya sesi. |
 | | `compare_relays` | Perbandingan berdampingan 2–5 penyedia untuk satu model persis sambil mempertahankan peringkat aslinya. |
 | **Stasiun & harga** | `get_station` | Pencarian penyedia menurut nama atau slug: model terdaftar, grup, tingkat keamanan data, dan ketentuan pengembalian dana. |
 | | `get_prices` | Harga acuan resmi berdampingan dengan penawaran grup beserta satuan, mata uang, dan tanggal. |
 | **Probe & riset** | `get_integrity` | Rekaman probe langsung bertanggal untuk stasiun, model, protokol, dan grup tertentu. |
-| | `search_content` | Pencarian kata kunci dan bahasa di artikel blog dan makalah riset Folkbench beserta ringkasan dan URL sumber. |
+| | `search_content` | Pilih `kind` untuk melihat hingga tiga hasil per halaman dengan judul, ringkasan, tanggal, dan tautan asli. Gunakan `locale` untuk bahasa dan `query` untuk kata kunci. Tanpa `kind`, pencarian mencakup blog dan riset. |
 
 <a id="skills"></a>
 
@@ -207,7 +230,7 @@ Atau salin folder skill yang dipilih (termasuk `SKILL.md`) ke direktori klien An
 | :--- | :--- | :--- |
 | [**folkbench-daily**](skills/folkbench-daily/SKILL.md) | Membandingkan dua laporan harian terakhir untuk melihat perubahan ketersediaan | “Bandingkan cakupan dan ketersediaan pada dua tanggal terbitan terakhir.” |
 | [**folkbench-compare**](skills/folkbench-compare/SKILL.md) | Menghitung rasio biaya dan stabilitas sesuai volume token harian Anda | “Bandingkan dua grup ini untuk 1 juta token masukan dan 200 ribu token keluaran per hari.” |
-| [**folkbench-research**](skills/folkbench-research/SKILL.md) | Menemukan dan mengutip studi Folkbench berdasarkan topik | “Cari studi Folkbench tentang intensitas penalaran dan daftarkan menurut tanggal beserta tautan sumber.” |
+| [**folkbench-research**](skills/folkbench-research/SKILL.md) | Mencari dan mengutip artikel blog, riset, atau kabar singkat | “Rangkum tiga kabar singkat terbaru Folkbench dalam bahasa Indonesia beserta tanggal dan tautan aslinya.” |
 
 ## Situs web Folkbench & FAQ
 

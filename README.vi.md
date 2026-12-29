@@ -2,9 +2,9 @@
 
 <img src="https://cdn.jsdelivr.net/gh/realMatthewhsu/folkbench-mcp@3092fb97d56d7997acd6dbea0e9ad03e98deade9/docs/cover.svg" width="100%" alt="Folkbench MCP · Báo cáo hằng ngày, so sánh trạm và kỹ năng tác nhân">
 
-[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/vi/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=vi-badge) [![MCP](https://img.shields.io/badge/MCP-stdio-191921?style=flat-square)](#quickstart) [![Tools](https://img.shields.io/badge/MCP%20Tools-8%20Read--Only-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
+[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/vi/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=vi-badge) [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-191921?style=flat-square)](#remote) [![Tools](https://img.shields.io/badge/MCP%20Tools-4%20public%20%7C%2010%20with%20key-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
 
-**[Nhà tài trợ](#sponsors) · [Cách hoạt động](#mcp) · [Ví dụ thực tế](#comparison) · [Bắt đầu nhanh](#quickstart) · [8 Công cụ MCP](#tools) · [Agent Skills](#skills)**
+**[Nhà tài trợ](#sponsors) · [Dùng thử không cần đăng nhập](#remote) · [Cách hoạt động](#mcp) · [Ví dụ thực tế](#comparison) · [Bắt đầu nhanh](#quickstart) · [10 Công cụ MCP](#tools) · [Agent Skills](#skills)**
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-Hant.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Bahasa Indonesia](README.id.md) · **Tiếng Việt**
 
@@ -14,7 +14,7 @@
 
 **Trang bị cho tác nhân lập trình AI dữ liệu đo lường trực tiếp, giá cước và kiểm tra độ nhất quán của các trạm trung chuyển API.**
 
-Folkbench MCP là **máy chủ Model Context Protocol (MCP)** chạy cục bộ, gọn nhẹ, không phụ thuộc thư viện ngoài (**8 công cụ chỉ đọc**) kèm **3 Agent Skills dùng ngay**, kết nối **Claude Code, Codex, Cursor và VS Code** trực tiếp với dữ liệu đo hằng ngày của [Folkbench](https://folkbench.com/vi/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=vi-home). Chỉ cần hỏi trong khung trò chuyện, tác nhân sẽ tự động so sánh 2–5 nhà cung cấp trong cùng khung thời gian, ước tính chi phí token thực tế, tra thăm dò trực tiếp và trích dẫn đúng phiên bản bản ghi cùng URL nguồn.
+**[Dùng thử không cần đăng nhập](#remote)** · `https://folkbench.com/mcp` · [Ứng dụng cục bộ dùng khóa cá nhân](#quickstart)
 
 <a id="sponsors"></a>
 
@@ -46,20 +46,41 @@ Các nhà cung cấp dưới đây góp phần duy trì hoạt động đo lư�
 
 Quan tâm đến tài trợ? Xem [Đăng ký dịch vụ](https://folkbench.com/vi/vendor-join?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=vi-sponsors) để tìm hiểu gói nâng cao và vị trí tài trợ trên README (hiển thị sau khi duyệt).
 
+<a id="remote"></a>
+
+## Dùng thử không cần đăng nhập
+
+Thêm máy chủ MCP từ xa vào ứng dụng, chọn **Streamable HTTP** rồi dán URL bên dưới. Bạn không cần cài Node.js hay nhập khóa.
+
+```text
+https://folkbench.com/mcp
+```
+
+> Tra cứu tỷ lệ khả dụng thực đo và giá của GPT-6.3 Astra trên Folkbench. Kèm theo liên kết nguồn.
+
+- `get_model_overview` · `{"query":"GPT-6.3 Astra"}` · Một truy vấn trả về các nhóm đã đo trong bảng xếp hạng khả dụng hiện tại, số mẫu, giá từng nhóm và nguồn. Hãy ghi rõ phiên bản. Nếu tên chưa rõ, bạn chỉ nhận được danh sách ứng viên.
+- `get_station` · Tìm thông tin nhà cung cấp theo tên hoặc mã định danh.
+- `get_daily_digest` · Xem phạm vi và các mô hình nổi bật trong bản lưu công khai mới nhất.
+- `search_content` · `{"kind":"brief","locale":"vi"}` · Xem các tin nhanh mới nhất. Đổi `kind` thành `blog` để xem bài viết hoặc `research` để xem nghiên cứu.
+
+Bốn công cụ dùng chung hạn mức một truy vấn mỗi 60 phút cho mỗi địa chỉ IPv4 hoặc dải IPv6 `/64`, tối đa ba kết quả. Việc kết nối và lấy danh sách công cụ không tốn lượt. Truy vấn đã được tiếp nhận vẫn tính lượt dù thất bại. Khi hết lượt, hãy chờ theo thời gian trong `Retry-After`.
+
+[Ứng dụng cục bộ dùng khóa cá nhân →](#quickstart)
+
 <a id="mcp"></a>
 
-## Vì sao nên dùng Folkbench MCP?
+## Ứng dụng cục bộ dùng khóa cá nhân
 
-Kiến thức huấn luyện của LLM là tĩnh, trong khi các trạm API bên thứ ba cho Claude, GPT và Gemini biến động mỗi ngày — cùng một mô hình có thể chênh lệch rất lớn về độ trễ, độ ổn định cho tác vụ dài và chi phí tùy theo nhà cung cấp và nhóm giá. Nếu tự trả lời, tác nhân chỉ có thể đoán tuyến nào ổn định tuần này hoặc 100 lượt chạy sẽ tốn bao nhiêu.
+Folkbench MCP là **máy chủ Model Context Protocol (MCP)** chạy cục bộ, gọn nhẹ, không phụ thuộc thư viện ngoài (**10 công cụ chỉ đọc**) kèm **3 Agent Skills dùng ngay**, kết nối **Claude Code, Codex, Cursor và VS Code** trực tiếp với dữ liệu đo hằng ngày của [Folkbench](https://folkbench.com/vi/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=vi-home). Chỉ cần hỏi trong khung trò chuyện, tác nhân sẽ tự động so sánh 2–5 nhà cung cấp trong cùng khung thời gian, ước tính chi phí token thực tế, tra thăm dò trực tiếp và trích dẫn đúng phiên bản bản ghi cùng URL nguồn.
 
-**Folkbench MCP lấp đầy khoảng trống dữ liệu thời gian thực đó.** Nó đóng gói dữ liệu hằng ngày của Folkbench về tỷ lệ sẵn sàng, độ ổn định, độ trễ, giá cước, thăm dò trực tiếp và kho nghiên cứu thành **8 công cụ MCP chỉ đọc có cấu trúc** để tác nhân lập trình gọi trực tiếp.
+Để xem lịch sử, so sánh, lọc và đọc chi tiết phép thử, hãy dùng ứng dụng stdio cục bộ. Xác minh email để tạo khóa miễn phí với 500 lượt gọi mỗi ngày cho mỗi tài khoản.
 
 ```mermaid
 flowchart LR
     A["Tác nhân lập trình AI<br/>Claude Code / Codex / Cursor / VS Code"]
     B["folkbench-mcp (cục bộ)<br/>stdio · JSON-RPC · 0 phụ thuộc"]
     C["Folkbench MCP API<br/>folkbench.com/api/mcp"]
-    D["8 Công cụ chỉ đọc<br/>Báo cáo · Xếp hạng · So sánh · Giá · Thăm dò · Nghiên cứu"]
+    D["10 Công cụ chỉ đọc<br/>Báo cáo · Xếp hạng · So sánh · Giá · Thăm dò · Nghiên cứu"]
 
     A -- "stdio cục bộ (chỉ tên công cụ & đối số)" --> B
     B -- "HTTPS + FOLKBENCH_MCP_KEY" --> C
@@ -174,20 +195,22 @@ Khởi động lại ứng dụng khách, mở cuộc trò chuyện mới và th
 
 <a id="tools"></a>
 
-## 8 công cụ MCP chỉ đọc tích hợp sẵn
+## 10 công cụ MCP chỉ đọc tích hợp sẵn
 
-Sau khi kết nối, ứng dụng khách sẽ tự động phát hiện cả 8 công cụ và gọi theo yêu cầu:
+Sau khi kết nối, ứng dụng khách sẽ tự động phát hiện cả 10 công cụ và gọi theo yêu cầu:
 
 | Nhóm | Công cụ | Giá trị mang lại cho tác nhân |
 | :--- | :--- | :--- |
 | **Báo cáo ngày & bản ghi** | `get_daily_digest` | Báo cáo mới nhất hoặc theo ngày: độ phủ mô hình, trạm mới và bài viết gần đây (tối đa 5 trạm đã đo khi kèm `model_id`). |
 | | `list_snapshots` | Các ngày và phiên bản bản lưu đã công bố trong 30 ngày lịch theo giờ Bắc Kinh. |
+| **Mô hình và nhà cung cấp** | `search_models` | Tra ID chính xác theo tên hoặc bí danh và phân biệt từng phiên bản. |
+| | `find_relays` | Lọc nhóm đã đo theo độ khả dụng, thời gian đến token đầu tiên, độ bảo mật hoặc ngân sách. Ước tính chi phí theo số token đầu vào và đầu ra. |
 | **Xếp hạng & so sánh** | `get_model_rankings` | Các nhóm đã đo của một mô hình gồm cỡ mẫu, tỷ lệ sẵn sàng, độ ổn định, độ trễ và chi phí phiên ước tính. |
 | | `compare_relays` | So sánh trực tiếp 2–5 nhà cung cấp cho đúng một mô hình mà vẫn giữ nguyên hạng gốc. |
 | **Trạm & giá cước** | `get_station` | Tra nhà cung cấp theo tên hoặc mã ngắn: mô hình hỗ trợ, nhóm, mức an toàn dữ liệu và điều kiện hoàn tiền. |
 | | `get_prices` | Giá tham chiếu chính thức đặt cạnh báo giá nhóm, kèm đơn vị, loại tiền và ngày. |
 | **Thăm dò & nghiên cứu** | `get_integrity` | Hồ sơ thăm dò trực tiếp có ngày cho đúng trạm, mô hình, giao thức và nhóm. |
-| | `search_content` | Tìm kiếm theo từ khóa và ngôn ngữ trong bài blog và nghiên cứu Folkbench kèm tóm tắt và URL nguồn. |
+| | `search_content` | Chọn `kind` để nhận tối đa 3 kết quả mỗi trang, gồm tiêu đề, tóm tắt, ngày và liên kết gốc. Dùng `locale` để chọn ngôn ngữ và `query` để tìm theo từ khóa. Khi bỏ qua `kind`, công cụ tìm cả bài blog và nghiên cứu. |
 
 <a id="skills"></a>
 
@@ -207,7 +230,7 @@ Hoặc sao chép thư mục kỹ năng bạn cần (gồm `SKILL.md`) vào thư 
 | :--- | :--- | :--- |
 | [**folkbench-daily**](skills/folkbench-daily/SKILL.md) | Đối chiếu 2 báo cáo hằng ngày gần nhất để phát hiện biến động sẵn sàng | “So sánh độ phủ và tỷ lệ sẵn sàng của hai ngày công bố gần nhất.” |
 | [**folkbench-compare**](skills/folkbench-compare/SKILL.md) | Cân nhắc chi phí và độ ổn định theo lưu lượng token mỗi ngày của bạn | “So sánh hai nhóm này với 1 triệu token đầu vào và 200 nghìn token đầu ra mỗi ngày.” |
-| [**folkbench-research**](skills/folkbench-research/SKILL.md) | Tìm và trích dẫn gọn gàng các nghiên cứu Folkbench theo chủ đề | “Tìm các nghiên cứu Folkbench về cường độ suy luận, liệt kê theo ngày kèm liên kết nguồn.” |
+| [**folkbench-research**](skills/folkbench-research/SKILL.md) | Tìm và trích dẫn bài blog, nghiên cứu hoặc tin nhanh | “Tóm tắt bằng tiếng Việt ba tin nhanh mới nhất của Folkbench, kèm ngày và liên kết gốc.” |
 
 ## Web Folkbench & Câu hỏi thường gặp
 

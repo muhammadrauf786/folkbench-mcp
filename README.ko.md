@@ -2,9 +2,9 @@
 
 <img src="https://cdn.jsdelivr.net/gh/realMatthewhsu/folkbench-mcp@3092fb97d56d7997acd6dbea0e9ad03e98deade9/docs/cover.svg" width="100%" alt="Folkbench MCP · 일일 리포트, 중계 비교, 에이전트 스킬">
 
-[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/ko/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ko-badge) [![MCP](https://img.shields.io/badge/MCP-stdio-191921?style=flat-square)](#quickstart) [![Tools](https://img.shields.io/badge/MCP%20Tools-8%20Read--Only-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
+[![Folkbench](https://img.shields.io/badge/folkbench.com-533afd?style=flat-square)](https://folkbench.com/ko/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ko-badge) [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-191921?style=flat-square)](#remote) [![Tools](https://img.shields.io/badge/MCP%20Tools-4%20public%20%7C%2010%20with%20key-21634e?style=flat-square)](#tools) [![Skills](https://img.shields.io/badge/Agent%20Skills-3-c8522b?style=flat-square)](#skills) [![Node](https://img.shields.io/badge/Node.js-22.18%2B-43524b?style=flat-square)](#quickstart) [![License](https://img.shields.io/badge/License-Apache--2.0-56566a?style=flat-square)](LICENSE)
 
-**[스폰서](#sponsors) · [동작 원리](#mcp) · [실전 예시](#comparison) · [60초 연결](#quickstart) · [8개 도구](#tools) · [Agent Skills](#skills)**
+**[스폰서](#sponsors) · [로그인 없이 사용해 보기](#remote) · [동작 원리](#mcp) · [실전 예시](#comparison) · [60초 연결](#quickstart) · [10개 도구](#tools) · [Agent Skills](#skills)**
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-Hant.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · **한국어** · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
@@ -14,7 +14,7 @@
 
 **AI 코딩 에이전트에 실시간 API 중계 실측·가격·프로브 조회 기능을 연결하세요.**
 
-Folkbench MCP는 가볍고 외부 의존성이 없는 로컬 **Model Context Protocol (MCP) 서버**(읽기 전용 도구 **8종**)와 바로 쓸 수 있는 **Agent Skills 3종**을 제공합니다. **Claude Code, Codex, Cursor, VS Code**를 [Folkbench](https://folkbench.com/ko/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ko-home) 일일 실측 데이터에 직접 연결해, 대화창에서 질문 한 줄로 2~5개 중계 비교, 토큰 사용량 기반 총비용 계산, 직접 프로브 확인과 출처 인용까지 자동으로 끝낼 수 있습니다.
+**[로그인 없이 사용해 보기](#remote)** · `https://folkbench.com/mcp` · [개인 키를 사용하는 로컬 클라이언트](#quickstart)
 
 <a id="sponsors"></a>
 
@@ -46,20 +46,41 @@ Folkbench MCP는 가볍고 외부 의존성이 없는 로컬 **Model Context Pro
 
 스폰서 등록에 관심이 있다면 [서비스 등록](https://folkbench.com/ko/vendor-join?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ko-sponsors)에서 상위 플랜 및 README 스폰서 구좌를 확인해 보세요(검토 후 게재).
 
+<a id="remote"></a>
+
+## 로그인 없이 사용해 보기
+
+클라이언트에 원격 MCP 서버를 추가하고 **Streamable HTTP**를 선택한 뒤 아래 URL을 붙여 넣으세요. Node.js 설치나 키 입력은 필요 없습니다.
+
+```text
+https://folkbench.com/mcp
+```
+
+> Folkbench에서 GPT-6.3 Astra의 실측 가용률과 가격을 확인하고 출처 링크를 알려 줘.
+
+- `get_model_overview` · `{"query":"GPT-6.3 Astra"}` · 현재 가용률 순위의 실측 그룹, 표본 수, 해당 그룹의 가격과 출처를 한 번에 확인합니다. 버전까지 입력하세요. 모델이 불분명하면 후보만 표시됩니다.
+- `get_station` · 이름이나 식별자로 제공자 정보를 검색합니다.
+- `get_daily_digest` · 최신 공개 아카이브의 측정 범위와 주요 모델을 확인합니다.
+- `search_content` · `{"kind":"brief","locale":"ko"}` · 최신 속보를 확인합니다. 블로그 글은 `kind`를 `blog`로, 연구 논문은 `research`로 바꾸세요.
+
+네 도구는 IPv4 주소 또는 IPv6 `/64` 대역당 60분에 1회로 조회 한도를 공유합니다. 결과는 최대 3개입니다. 연결과 도구 목록 조회는 무료이며 접수된 조회는 실패해도 횟수에 포함됩니다. 한도에 도달하면 `Retry-After`에 표시된 시간만큼 기다리세요.
+
+[개인 키를 사용하는 로컬 클라이언트 →](#quickstart)
+
 <a id="mcp"></a>
 
-## 왜 Folkbench MCP가 필요한가요?
+## 개인 키를 사용하는 로컬 클라이언트
 
-LLM의 학습 지식은 과거 시점에 멈춰 있지만, Claude·GPT·Gemini 서드파티 API 중계 서비스의 실제 상태는 매일 바뀝니다. 같은 모델이라도 제공자나 과금 그룹에 따라 첫 토큰 지연, 긴 작업 안정성, 실제 비용이 크게 벌어집니다. 모델 혼자서는 "오늘 어느 쪽이 안정적인지, 100회 돌리면 얼마인지" 추측할 수밖에 없습니다.
+Folkbench MCP는 가볍고 외부 의존성이 없는 로컬 **Model Context Protocol (MCP) 서버**(읽기 전용 도구 **10종**)와 바로 쓸 수 있는 **Agent Skills 3종**을 제공합니다. **Claude Code, Codex, Cursor, VS Code**를 [Folkbench](https://folkbench.com/ko/?utm_source=github&utm_medium=readme&utm_campaign=folkbench-mcp&utm_content=ko-home) 일일 실측 데이터에 직접 연결해, 대화창에서 질문 한 줄로 2~5개 중계 비교, 토큰 사용량 기반 총비용 계산, 직접 프로브 확인과 출처 인용까지 자동으로 끝낼 수 있습니다.
 
-**Folkbench MCP가 바로 이 실시간 데이터 공백을 메웁니다.** 매일 측정되는 가용률·안정성·지연·그룹 단가·직접 프로브·연구 보고서를 **8개의 구조화된 읽기 전용 MCP 도구**로 제공해 에이전트가 스스로 호출할 수 있게 합니다.
+기록 조회, 비교, 필터링, 상세 검사에는 로컬 stdio 클라이언트를 사용하세요. 이메일 인증 후 무료 키를 발급받으면 계정당 하루 500회 호출할 수 있습니다.
 
 ```mermaid
 flowchart LR
     A["AI 코딩 에이전트<br/>Claude Code / Codex / Cursor / VS Code"]
     B["folkbench-mcp (로컬)<br/>stdio · JSON-RPC · 의존성 없음"]
     C["Folkbench MCP API<br/>folkbench.com/api/mcp"]
-    D["읽기 전용 도구 8종<br/>일일 리포트 · 순위 · 비교 · 단가 · 프로브 · 연구"]
+    D["읽기 전용 도구 10종<br/>일일 리포트 · 순위 · 비교 · 단가 · 프로브 · 연구"]
 
     A -- "로컬 stdio (도구 이름과 인자만 전송)" --> B
     B -- "HTTPS + FOLKBENCH_MCP_KEY" --> C
@@ -174,20 +195,22 @@ env_vars = ["FOLKBENCH_MCP_KEY"]
 
 <a id="tools"></a>
 
-## 읽기 전용 MCP 도구 8종
+## 읽기 전용 MCP 도구 10종
 
-연결되면 클라이언트가 아래 8개 도구를 자동 탐색해 질문에 맞게 조합 호출합니다:
+연결되면 클라이언트가 아래 10개 도구를 자동 탐색해 질문에 맞게 조합 호출합니다:
 
 | 분류 | 도구 | 에이전트에 제공하는 기능 |
 | :--- | :--- | :--- |
 | **일일 리포트·스냅샷** | `get_daily_digest` | 최신 또는 지정 날짜의 일일 리포트(모델 커버리지, 신규 중계, 최신 글; `model_id` 지정 시 최대 5곳 실측 반환). |
 | | `list_snapshots` | 최근 30일(베이징 시간) 내 공개된 아카이브 날짜와 스냅샷 버전 조회. |
+| **모델 및 제공자 검색** | `search_models` | 이름이나 별칭으로 버전별 정확한 모델 ID를 찾습니다. |
+| | `find_relays` | 가용률, 첫 토큰까지의 시간, 보안 등급, 예산에 따라 실측 그룹을 필터링합니다. 입력 및 출력 토큰 수로 비용을 추정합니다. |
 | **순위·비교** | `get_model_rankings` | 특정 모델의 실측 그룹, 표본 수, 가용률, 안정성, 지연, 예상 세션 비용 조회. |
 | | `compare_relays` | 동일 모델에 대해 2~5개 제공자를 원래 순위를 유지한 채 나란히 비교. |
 | **제공자·가격** | `get_station` | 이름 또는 슬러그로 제공자의 지원 모델, 그룹, 데이터 보안 등급, 환불 조건 조회. |
 | | `get_prices` | 공식 기준가와 그룹별 단가를 단위·통화·기록일과 함께 비교. |
 | **프로브·연구** | `get_integrity` | 특정 제공자·모델·프로토콜·그룹의 직접 프로브 일치 기록과 측정 시각 조회. |
-| | `search_content` | 키워드와 언어로 Folkbench 블로그·연구 논문 검색(요약 및 원문 링크 반환). |
+| | `search_content` | `kind`를 지정하면 페이지마다 최대 3건의 제목, 요약, 날짜, 원문 링크를 제공합니다. `locale`로 언어를, `query`로 검색어를 지정합니다. `kind`를 생략하면 블로그와 연구 논문을 함께 검색합니다. |
 
 <a id="skills"></a>
 
@@ -207,7 +230,7 @@ npx skills add realMatthewhsu/folkbench-mcp
 | :--- | :--- | :--- |
 | [**folkbench-daily**](skills/folkbench-daily/SKILL.md) | 최근 두 일일 리포트 비교 및 가용률 변동 감지 | "최근 두 일일 리포트를 비교해서 가용률 변화가 큰 그룹을 뽑아 줘." |
 | [**folkbench-compare**](skills/folkbench-compare/SKILL.md) | 일일 토큰 사용량 기준 두 그룹 비용·안정성 비교 | "하루 입력 100만·출력 20만 토큰이면 이 두 그룹 비용 차이가 얼마야?" |
-| [**folkbench-research**](skills/folkbench-research/SKILL.md) | 주제별 Folkbench 연구 논문 검색 및 인용 정리 | "추론 강도에 관한 Folkbench 연구를 날짜순으로 출처와 함께 정리해 줘." |
+| [**folkbench-research**](skills/folkbench-research/SKILL.md) | 블로그 글, 연구 논문, 속보 검색 및 인용 | “Folkbench의 최신 속보 3건을 한국어로 요약하고 날짜와 원문 링크를 알려 줘.” |
 
 ## Folkbench 웹 바로가기 & FAQ
 
